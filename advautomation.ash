@@ -390,12 +390,38 @@ void main(string autumnaton)
 		}
 	}
 	
-else if (autumnaton == "crimbo")
+
+else if (autumnaton == "crimbo" || contains_text(autumnaton, "crimbo "))
 {
     print("Starting Gem Automation...", "blue");
 
     // ==================================================
-    // 1. LOAD THE COMPLETE MAP
+    // ADVENTURE LIMIT
+    // ==================================================
+
+    int adventureStart = my_adventures();
+    int adventureLimit = adventureStart;
+
+    matcher adventureMatcher = create_matcher(
+        "crimbo\\s+(\\d+)",
+        autumnaton
+    );
+
+    if (adventureMatcher.find())
+    {
+        adventureLimit = to_int(adventureMatcher.group(1));
+
+        if (adventureLimit > adventureStart)
+        {
+            adventureLimit = adventureStart;
+        }
+    }
+
+    print("Available Adventures: " + adventureStart, "blue");
+    print("Adventure Limit: " + adventureLimit, "blue");
+
+    // ==================================================
+    // 1. LOAD COMPLETE MAP
     // ==================================================
 
     int[int] poiID;
@@ -459,12 +485,12 @@ else if (autumnaton == "crimbo")
         more = (moreMatcher.group(1) == "true");
 
         // ----------------------------------------------
-        // Check whether the sequence is advancing
+        // Check whether the sequence is progressing
         // ----------------------------------------------
 
         if (nextSeq <= since && more)
         {
-            print("SEQ is not advancing. Aborting!", "red");
+            print("SEQ is not progressing. Aborting!", "red");
             abort("Crimbo pagination failed.");
         }
 
@@ -595,7 +621,7 @@ else if (autumnaton == "crimbo")
     }
 
     print("--------------------------------", "blue");
-    print("Elemental Gem Piles Found:", "green");
+    print("Elemental Gem Piles found:", "green");
     print("Hot: " + pileHot, "blue");
     print("Cold: " + pileCold, "blue");
     print("Sleaze: " + pileSleaze, "blue");
@@ -605,7 +631,7 @@ else if (autumnaton == "crimbo")
     print("--------------------------------", "blue");
 
     // ==================================================
-    // 4. READ CURRENT GEM INVENTORY
+    // 4. CHECK CURRENT GEM INVENTORY
     // ==================================================
 
     int diamondGems = item_amount($item[Hell diamond]);
@@ -633,11 +659,14 @@ else if (autumnaton == "crimbo")
     int processed = 0;
     int pileHarvested = 0;
 
-    while (true)
+    while (
+        my_adventures() > 0
+        && (adventureStart - my_adventures()) < adventureLimit
+    )
     {
         // ----------------------------------------------
         // Determine the lowest inventory among the
-        // Gem types that are still available
+        // remaining available gem types
         // ----------------------------------------------
 
         int lowestGems = 0;
@@ -687,7 +716,7 @@ else if (autumnaton == "crimbo")
 
         if (targetKind == 0)
         {
-            print("All five Gem types have been checked.", "green");
+            print("All five gem types have been checked.", "green");
             break;
         }
 
@@ -756,7 +785,7 @@ else if (autumnaton == "crimbo")
         }
 
         // ----------------------------------------------
-        // Mark POI as examined
+        // Mark POI as investigated
         // ----------------------------------------------
 
         poiTried[chosenIndex] = true;
@@ -880,16 +909,16 @@ else if (autumnaton == "crimbo")
 
             spentMap[poiID[chosenIndex]] = true;
 
-            print("Collected: " + (afterGems - beforeGems)
+            print("Received: " + (afterGems - beforeGems)
                 + " " + gemLabel + " Gems!", "green");
         }
         else if (canHarvest)
         {
-            print("No Gems collected!", "red");
+            print("No gems received!", "red");
         }
 
         // ----------------------------------------------
-        // Update all Gem inventories
+        // Update all gem inventories
         // ----------------------------------------------
 
         diamondGems = item_amount($item[Hell diamond]);
@@ -942,6 +971,15 @@ else if (autumnaton == "crimbo")
 
     foreach i, id in poiID
     {
+        if (
+            my_adventures() <= 0
+            || (adventureStart - my_adventures()) >= adventureLimit
+        )
+        {
+            print("Adventure limit reached. Stopping Gem Vein processing.", "red");
+            break;
+        }
+
         if (!poiTried[i]
             && poiType[i] == 3
             && poiName[i] == "A Gem Vein")
@@ -978,13 +1016,13 @@ else if (autumnaton == "crimbo")
                     veinsHarvested = veinsHarvested + 1;
                     spentMap[poiID[i]] = true;
 
-                    print("Gem Vein harvested! Collected: "
+                    print("Gem Vein successfully looted! Received: "
                         + (afterGems - beforeGems)
                         + " Hell diamonds.", "green");
                 }
                 else
                 {
-                    print("Gem Vein processed, but no Diamonds were collected.",
+                    print("Gem Vein processed, but no diamonds received.",
                         "red");
                 }
             }
@@ -1000,20 +1038,20 @@ else if (autumnaton == "crimbo")
     }
 
     // ==================================================
-    // COMPLETION
+    // FINAL SUMMARY
     // ==================================================
 
     print("--------------------------------", "blue");
     print("PHASE 2 completed.", "green");
 
-    print("Elemental Piles examined: " + processed, "blue");
+    print("Elemental Piles investigated: " + processed, "blue");
     print("Elemental Piles successfully harvested: "
         + pileHarvested, "green");
 
-    print("Normal Gem Veins examined: "
+    print("Normal Gem Veins investigated: "
         + veinsProcessed, "blue");
 
-    print("Normal Gem Veins successfully harvested: "
+    print("Normal Gem Veins successfully looted: "
         + veinsHarvested, "green");
 
     print("--------------------------------", "blue");
@@ -1031,8 +1069,23 @@ else if (autumnaton == "crimbo")
     print("Sleaze: " + sleazeGems + " | Spooky: " + spookyGems, "blue");
     print("Stench: " + stenchGems, "blue");
 
+    int adventuresUsed = adventureStart - my_adventures();
+
+    print("--------------------------------", "blue");
+    print("Adventures used: " + adventuresUsed, "green");
+    print("Adventures remaining: " + my_adventures(), "blue");
+
+    if (my_adventures() <= 0)
+    {
+        print("No Adventures remaining. Automation stopped.", "red");
+    }
+    else if (adventuresUsed >= adventureLimit)
+    {
+        print("Adventure limit reached.", "green");
+    }
+
     print("Gem Automation completed!", "green");
-	}
+}
 	else if (contains_text(autumnaton, "go "))
 	{
 		string lower = autumnaton;
@@ -1740,7 +1793,7 @@ else if (autumnaton == "crimbo")
 		print ("'astral' runs Astral Mushroom adventures 25 times");
 		print ("'skeleton' adventures 25 times in the Skeleton Store");
 		print ("'shadow' adventures 25 times in the Shadow Rift");
-		print ("'crimbo' collects all gems from piles of elemental gems and gathers diamonds from gem veins. Prioritising what you have least of.");
+		print ("'crimbo' collects all gems from piles of elemental gems and gathers diamonds from gem veins. Prioritising what you have least of. Set the number of adventures (for example crimbo 2, crimbo 300, crimbo 10) otherwise all advs will be used.");
 		print ("'rufus' calls Rufus, adventures in the Shadow Rift, gets an artifact, and goes to the forest (shadow items)");
 		print ("'cyber' adventures in Cyberrealm until it is finished");
 		print ("'crypt' adventures in every corner of the Crypt until it is finished");
