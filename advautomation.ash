@@ -389,13 +389,10 @@ void main(string autumnaton)
 			}
 		}
 	}
-	
-
 else if (autumnaton == "crimbo" || contains_text(autumnaton, "crimbo "))
 {
-    print("Starting Gem Automation...", "blue");
-
-    // ==================================================
+    print("Starting gem automation...", "blue");
+	// ==================================================
     // ADVENTURE LIMIT
     // ==================================================
 
@@ -421,7 +418,7 @@ else if (autumnaton == "crimbo" || contains_text(autumnaton, "crimbo "))
     print("Adventure Limit: " + adventureLimit, "blue");
 
     // ==================================================
-    // 1. LOAD COMPLETE MAP
+    // 1. LOAD THE COMPLETE MAP
     // ==================================================
 
     int[int] poiID;
@@ -431,7 +428,7 @@ else if (autumnaton == "crimbo" || contains_text(autumnaton, "crimbo "))
     string[int] poiName;
     boolean[int] poiTried;
 
-    // Store already used POIs in a map.
+    // Store already-used POIs in a map.
     boolean[int] spentMap;
 
     int poiCount = 0;
@@ -441,7 +438,7 @@ else if (autumnaton == "crimbo" || contains_text(autumnaton, "crimbo "))
 
     boolean more = true;
 
-    print("Loading complete Crimbo map...", "blue");
+    print("Loading the complete Crimbo map...", "blue");
 
     while (more)
     {
@@ -451,7 +448,7 @@ else if (autumnaton == "crimbo" || contains_text(autumnaton, "crimbo "))
         );
 
         // ----------------------------------------------
-        // Extract SEQ
+        // Read SEQ
         // ----------------------------------------------
 
         matcher seqMatcher = create_matcher(
@@ -461,14 +458,14 @@ else if (autumnaton == "crimbo" || contains_text(autumnaton, "crimbo "))
 
         if (!seqMatcher.find())
         {
-            print("SEQ not found. Aborting!", "red");
-            abort("Crimbo map retrieval failed.");
+            print("No SEQ found. Aborting!", "red");
+            abort("Failed to retrieve the Crimbo map.");
         }
 
         int nextSeq = to_int(seqMatcher.group(1));
 
         // ----------------------------------------------
-        // Extract MORE
+        // Read MORE
         // ----------------------------------------------
 
         matcher moreMatcher = create_matcher(
@@ -478,24 +475,24 @@ else if (autumnaton == "crimbo" || contains_text(autumnaton, "crimbo "))
 
         if (!moreMatcher.find())
         {
-            print("MORE field not found. Aborting!", "red");
-            abort("Crimbo map retrieval failed.");
+            print("No MORE field found. Aborting!", "red");
+            abort("Failed to retrieve the Crimbo map.");
         }
 
         more = (moreMatcher.group(1) == "true");
 
         // ----------------------------------------------
-        // Check whether the sequence is progressing
+        // Check whether the sequence is advancing
         // ----------------------------------------------
 
         if (nextSeq <= since && more)
         {
-            print("SEQ is not progressing. Aborting!", "red");
+            print("SEQ is not advancing. Aborting!", "red");
             abort("Crimbo pagination failed.");
         }
 
         // ----------------------------------------------
-        // Extract rooms from this data packet
+        // Read the rooms in this data packet
         // ----------------------------------------------
 
         matcher poiMatcher = create_matcher(
@@ -521,7 +518,7 @@ else if (autumnaton == "crimbo" || contains_text(autumnaton, "crimbo "))
         }
 
         // ----------------------------------------------
-        // Extract already used rooms
+        // Read already-used rooms
         // ----------------------------------------------
 
         matcher spentMatcher = create_matcher(
@@ -569,7 +566,7 @@ else if (autumnaton == "crimbo" || contains_text(autumnaton, "crimbo "))
     print("All data packets loaded!", "green");
     print("Data packets: " + pageCount, "blue");
     print("Rooms found: " + poiCount, "blue");
-    print("Already used rooms: " + spentCount, "blue");
+    print("Already-used rooms: " + spentCount, "blue");
 
     if (poiCount == 0)
     {
@@ -578,7 +575,7 @@ else if (autumnaton == "crimbo" || contains_text(autumnaton, "crimbo "))
     }
 
     // ==================================================
-    // 2. MARK ALREADY USED POIs
+    // 2. MARK ALREADY-USED POIs
     // ==================================================
 
     foreach i, id in poiID
@@ -604,15 +601,15 @@ else if (autumnaton == "crimbo" || contains_text(autumnaton, "crimbo "))
     {
         if (poiType[i] == 7)
         {
-            if (poiName[i] == "A Pile of Hot Gems")
+            if (poiName[i] == "A Pile of Hot gems")
                 pileHot = pileHot + 1;
-            else if (poiName[i] == "A Pile of Cold Gems")
+            else if (poiName[i] == "A Pile of Cold gems")
                 pileCold = pileCold + 1;
-            else if (poiName[i] == "A Pile of Sleaze Gems")
+            else if (poiName[i] == "A Pile of Sleaze gems")
                 pileSleaze = pileSleaze + 1;
-            else if (poiName[i] == "A Pile of Spooky Gems")
+            else if (poiName[i] == "A Pile of Spooky gems")
                 pileSpooky = pileSpooky + 1;
-            else if (poiName[i] == "A Pile of Stench Gems")
+            else if (poiName[i] == "A Pile of Stench gems")
                 pileStench = pileStench + 1;
         }
 
@@ -621,7 +618,7 @@ else if (autumnaton == "crimbo" || contains_text(autumnaton, "crimbo "))
     }
 
     print("--------------------------------", "blue");
-    print("Elemental Gem Piles found:", "green");
+    print("Elemental gem piles found:", "green");
     print("Hot: " + pileHot, "blue");
     print("Cold: " + pileCold, "blue");
     print("Sleaze: " + pileSleaze, "blue");
@@ -631,7 +628,7 @@ else if (autumnaton == "crimbo" || contains_text(autumnaton, "crimbo "))
     print("--------------------------------", "blue");
 
     // ==================================================
-    // 4. CHECK CURRENT GEM INVENTORY
+    // 4. READ GEM INVENTORY
     // ==================================================
 
     int diamondGems = item_amount($item[Hell diamond]);
@@ -641,7 +638,7 @@ else if (autumnaton == "crimbo" || contains_text(autumnaton, "crimbo "))
     int spookyGems = item_amount($item[Hell hematite]);
     int stenchGems = item_amount($item[Hell emerald]);
 
-    print("Current Gem Inventory:", "blue");
+    print("Current gem inventory:", "blue");
     print("Diamond: " + diamondGems, "blue");
     print("Hot: " + hotGems + " | Cold: " + coldGems, "blue");
     print("Sleaze: " + sleazeGems + " | Spooky: " + spookyGems, "blue");
@@ -652,7 +649,7 @@ else if (autumnaton == "crimbo" || contains_text(autumnaton, "crimbo "))
     // ==================================================
 
     print("--------------------------------", "blue");
-    print("PHASE 1: Searching elemental Gem Piles.", "green");
+    print("PHASE 1: Inspect elemental gem piles.", "green");
 
     boolean[int] gemUnavailable;
 
@@ -660,13 +657,13 @@ else if (autumnaton == "crimbo" || contains_text(autumnaton, "crimbo "))
     int pileHarvested = 0;
 
     while (
-        my_adventures() > 0
-        && (adventureStart - my_adventures()) < adventureLimit
-    )
+		my_adventures() > 0
+		&& (adventureStart - my_adventures()) < adventureLimit
+	)
     {
         // ----------------------------------------------
-        // Determine the lowest inventory among the
-        // remaining available gem types
+        // Determine the lowest inventory count among the remaining
+        // available gem types
         // ----------------------------------------------
 
         int lowestGems = 0;
@@ -721,7 +718,7 @@ else if (autumnaton == "crimbo" || contains_text(autumnaton, "crimbo "))
         }
 
         // ----------------------------------------------
-        // Determine target name
+        // Determine the target name
         // ----------------------------------------------
 
         string targetName = "";
@@ -729,27 +726,27 @@ else if (autumnaton == "crimbo" || contains_text(autumnaton, "crimbo "))
 
         if (targetKind == 1)
         {
-            targetName = "A Pile of Hot Gems";
+            targetName = "A Pile of Hot gems";
             gemLabel = "Hot";
         }
         else if (targetKind == 2)
         {
-            targetName = "A Pile of Cold Gems";
+            targetName = "A Pile of Cold gems";
             gemLabel = "Cold";
         }
         else if (targetKind == 3)
         {
-            targetName = "A Pile of Sleaze Gems";
+            targetName = "A Pile of Sleaze gems";
             gemLabel = "Sleaze";
         }
         else if (targetKind == 4)
         {
-            targetName = "A Pile of Spooky Gems";
+            targetName = "A Pile of Spooky gems";
             gemLabel = "Spooky";
         }
         else if (targetKind == 5)
         {
-            targetName = "A Pile of Stench Gems";
+            targetName = "A Pile of Stench gems";
             gemLabel = "Stench";
         }
 
@@ -774,24 +771,24 @@ else if (autumnaton == "crimbo" || contains_text(autumnaton, "crimbo "))
             }
         }
 
-        // No more POIs of this type available.
+        // No more POIs of this type are available.
         if (chosenIndex == -1)
         {
             print("No more " + gemLabel
-                + " Gem Piles available.", "blue");
+                + " gem piles available.", "blue");
 
             gemUnavailable[targetKind] = true;
             continue;
         }
 
         // ----------------------------------------------
-        // Mark POI as investigated
+        // Mark the POI as inspected
         // ----------------------------------------------
 
         poiTried[chosenIndex] = true;
         processed = processed + 1;
 
-        print("Investigating " + poiName[chosenIndex]
+        print("Inspecting " + poiName[chosenIndex]
             + " at " + poiX[chosenIndex] + ","
             + poiY[chosenIndex], "blue");
 
@@ -831,7 +828,7 @@ else if (autumnaton == "crimbo" || contains_text(autumnaton, "crimbo "))
                 current = numeric_modifier("Stench Resistance");
 
             print("Required: " + required + " " + gemElement
-                + " | Current: " + current, "blue");
+                + " | Available: " + current, "blue");
 
             if (current < required)
             {
@@ -845,7 +842,7 @@ else if (autumnaton == "crimbo" || contains_text(autumnaton, "crimbo "))
         }
 
         // ----------------------------------------------
-        // Store inventory before harvesting
+        // Save the inventory count before harvesting
         // ----------------------------------------------
 
         int beforeGems = 0;
@@ -862,7 +859,7 @@ else if (autumnaton == "crimbo" || contains_text(autumnaton, "crimbo "))
             beforeGems = item_amount($item[Hell emerald]);
 
         // ----------------------------------------------
-        // Harvest gems
+        // Harvest
         // ----------------------------------------------
 
         if (canHarvest)
@@ -875,19 +872,19 @@ else if (autumnaton == "crimbo" || contains_text(autumnaton, "crimbo "))
 
             if (hasChoice && choiceID == 1652)
             {
-                print("Collecting " + gemLabel + " Gems...", "green");
+                print("Collecting " + gemLabel + " gems...", "green");
                 run_choice(1);
             }
             else
             {
-                print("No matching Gem Choice detected!", "red");
+                print("No matching gem choice detected!", "red");
                 print("Response preview: "
                     + substring(response, 0, 500), "red");
             }
         }
 
         // ----------------------------------------------
-        // Verify actual harvest
+        // Verify the actual harvest
         // ----------------------------------------------
 
         int afterGems = 0;
@@ -910,7 +907,7 @@ else if (autumnaton == "crimbo" || contains_text(autumnaton, "crimbo "))
             spentMap[poiID[chosenIndex]] = true;
 
             print("Received: " + (afterGems - beforeGems)
-                + " " + gemLabel + " Gems!", "green");
+                + " " + gemLabel + " gems!", "green");
         }
         else if (canHarvest)
         {
@@ -918,7 +915,7 @@ else if (autumnaton == "crimbo" || contains_text(autumnaton, "crimbo "))
         }
 
         // ----------------------------------------------
-        // Update all gem inventories
+        // Update all inventory counts
         // ----------------------------------------------
 
         diamondGems = item_amount($item[Hell diamond]);
@@ -935,7 +932,8 @@ else if (autumnaton == "crimbo" || contains_text(autumnaton, "crimbo "))
         print("Stench: " + stenchGems, "blue");
 
         // ----------------------------------------------
-        // Check whether more POIs of this type remain
+        // Check whether any more POIs of this type
+        // are available
         // ----------------------------------------------
 
         boolean anotherPOI = false;
@@ -955,7 +953,7 @@ else if (autumnaton == "crimbo" || contains_text(autumnaton, "crimbo "))
             gemUnavailable[targetKind] = true;
 
             print("All " + gemLabel
-                + " Gem Piles have been checked.", "blue");
+                + " gem piles have been checked.", "blue");
         }
     }
 
@@ -964,14 +962,51 @@ else if (autumnaton == "crimbo" || contains_text(autumnaton, "crimbo "))
     // ==================================================
 
     print("--------------------------------", "blue");
-    print("PHASE 2: Processing normal Gem Veins.", "green");
+    print("PHASE 2: Process normal Gem Veins.", "green");
 
     int veinsProcessed = 0;
     int veinsHarvested = 0;
 
-    foreach i, id in poiID
+    // Select the best available pickaxe.
+    // Priority: 7-Foot Dwarven mattock, Mer-Kin digpick, Dwarvish War Mattock.
+    item previousWeapon = equipped_item($slot[weapon]);
+    item previousOffhand = equipped_item($slot[off-hand]);
+    item miningPickaxe = $item[none];
+    boolean pickaxeEquipped = false;
+
+    // to_item() tolerates spelling variations in the local item database.
+    item dwarvenMattock = to_item("7-Foot Dwarven mattock");
+    item merkinDigpick = to_item("Mer-kin digpick");
+    item warMattock = to_item("Dwarvish War Mattock");
+
+    if (dwarvenMattock != $item[none]
+        && (have_equipped(dwarvenMattock) || item_amount(dwarvenMattock) > 0))
+        miningPickaxe = dwarvenMattock;
+    else if (merkinDigpick != $item[none]
+        && (have_equipped(merkinDigpick) || item_amount(merkinDigpick) > 0))
+        miningPickaxe = merkinDigpick;
+    else if (warMattock != $item[none]
+        && (have_equipped(warMattock) || item_amount(warMattock) > 0))
+        miningPickaxe = warMattock;
+
+    if (miningPickaxe != $item[none])
     {
-        if (
+        if (have_equipped(miningPickaxe) || equip(miningPickaxe))
+        {
+            pickaxeEquipped = have_equipped(miningPickaxe);
+        }
+    }
+
+    if (pickaxeEquipped)
+        print("Equipped pickaxe: " + miningPickaxe, "green");
+    else
+        print("No suitable pickaxe available. Skipping Gem Veins.", "red");
+
+    if (pickaxeEquipped)
+    {
+        foreach i, id in poiID
+        {
+		if (
             my_adventures() <= 0
             || (adventureStart - my_adventures()) >= adventureLimit
         )
@@ -979,7 +1014,6 @@ else if (autumnaton == "crimbo" || contains_text(autumnaton, "crimbo "))
             print("Adventure limit reached. Stopping Gem Vein processing.", "red");
             break;
         }
-
         if (!poiTried[i]
             && poiType[i] == 3
             && poiName[i] == "A Gem Vein")
@@ -1016,39 +1050,48 @@ else if (autumnaton == "crimbo" || contains_text(autumnaton, "crimbo "))
                     veinsHarvested = veinsHarvested + 1;
                     spentMap[poiID[i]] = true;
 
-                    print("Gem Vein successfully looted! Received: "
+                    print("Gem Vein looted! Received: "
                         + (afterGems - beforeGems)
                         + " Hell diamonds.", "green");
                 }
                 else
                 {
-                    print("Gem Vein processed, but no diamonds received.",
+                    print("Gem Vein processed, but no diamonds were received.",
                         "red");
                 }
             }
             else
             {
-                print("No matching Gem Vein Choice detected!", "red");
+                print("No matching Gem Vein choice detected!", "red");
                 print("Response preview: "
                     + substring(response, 0, 500), "red");
             }
 
             diamondGems = item_amount($item[Hell diamond]);
         }
+        }
+    }
+
+    if (pickaxeEquipped)
+    {
+        equip($slot[weapon], previousWeapon);
+        if (previousOffhand != $item[none])
+            equip($slot[off-hand], previousOffhand);
+        print("Previous equipment restored.", "blue");
     }
 
     // ==================================================
-    // FINAL SUMMARY
+    // SUMMARY
     // ==================================================
 
     print("--------------------------------", "blue");
     print("PHASE 2 completed.", "green");
 
-    print("Elemental Piles investigated: " + processed, "blue");
-    print("Elemental Piles successfully harvested: "
+    print("Elemental piles inspected: " + processed, "blue");
+    print("Elemental piles successfully harvested: "
         + pileHarvested, "green");
 
-    print("Normal Gem Veins investigated: "
+    print("Normal Gem Veins inspected: "
         + veinsProcessed, "blue");
 
     print("Normal Gem Veins successfully looted: "
@@ -1063,13 +1106,13 @@ else if (autumnaton == "crimbo" || contains_text(autumnaton, "crimbo "))
     spookyGems = item_amount($item[Hell hematite]);
     stenchGems = item_amount($item[Hell emerald]);
 
-    print("Final Gem Inventory:", "green");
+    print("Final gem inventory:", "green");
     print("Diamond: " + diamondGems, "blue");
     print("Hot: " + hotGems + " | Cold: " + coldGems, "blue");
     print("Sleaze: " + sleazeGems + " | Spooky: " + spookyGems, "blue");
     print("Stench: " + stenchGems, "blue");
-
-    int adventuresUsed = adventureStart - my_adventures();
+	
+	int adventuresUsed = adventureStart - my_adventures();
 
     print("--------------------------------", "blue");
     print("Adventures used: " + adventuresUsed, "green");
@@ -1084,7 +1127,761 @@ else if (autumnaton == "crimbo" || contains_text(autumnaton, "crimbo "))
         print("Adventure limit reached.", "green");
     }
 
-    print("Gem Automation completed!", "green");
+    print("Gem automation completed!", "green");
+}
+
+else if (autumnaton == "crimbogem" || contains_text(autumnaton, "crimbogem "))
+{
+    print("Starting gem automation...", "blue");
+	// ==================================================
+    // ADVENTURE LIMIT
+    // ==================================================
+
+    int adventureStart = my_adventures();
+    int adventureLimit = adventureStart;
+
+    boolean diamondOnlyMode = false;
+    int selectedGemKind = 0;
+    string selectedGemLabel = "";
+
+    matcher gemModeMatcher = create_matcher(
+        "^crimbogem\\s+(hot|cold|sleaze|spooky|stench|none)\\s+(\\d+)$",
+        autumnaton
+    );
+
+    if (!gemModeMatcher.find())
+    {
+        print("Invalid command. Use: crimbogem <hot|cold|sleaze|spooky|stench|none> <adventures>", "red");
+        abort("Invalid crimbogem command.");
+    }
+
+    string selectedGem = gemModeMatcher.group(1);
+    adventureLimit = to_int(gemModeMatcher.group(2));
+
+    if (selectedGem == "hot")
+    {
+        selectedGemKind = 1;
+        selectedGemLabel = "Hot";
+    }
+    else if (selectedGem == "cold")
+    {
+        selectedGemKind = 2;
+        selectedGemLabel = "Cold";
+    }
+    else if (selectedGem == "sleaze")
+    {
+        selectedGemKind = 3;
+        selectedGemLabel = "Sleaze";
+    }
+    else if (selectedGem == "spooky")
+    {
+        selectedGemKind = 4;
+        selectedGemLabel = "Spooky";
+    }
+    else if (selectedGem == "stench")
+    {
+        selectedGemKind = 5;
+        selectedGemLabel = "Stench";
+    }
+    else if (selectedGem == "none")
+    {
+        diamondOnlyMode = true;
+        selectedGemLabel = "Diamond";
+    }
+
+    if (adventureLimit > adventureStart)
+    {
+        adventureLimit = adventureStart;
+    }
+
+    if (diamondOnlyMode)
+        print("Mode: Diamond Gem Veins only", "green");
+    else
+        print("Mode: Single Gem Type", "green");
+
+    print("Target: " + selectedGemLabel + " gems", "blue");
+    print("Available Adventures: " + adventureStart, "blue");
+    print("Adventure Limit: " + adventureLimit, "blue");
+
+    // ==================================================
+    // 1. LOAD THE COMPLETE MAP
+    // ==================================================
+
+    int[int] poiID;
+    int[int] poiX;
+    int[int] poiY;
+    int[int] poiType;
+    string[int] poiName;
+    boolean[int] poiTried;
+
+    // Store already-used POIs in a map.
+    boolean[int] spentMap;
+
+    int poiCount = 0;
+    int spentCount = 0;
+    int pageCount = 0;
+    int since = 0;
+
+    boolean more = true;
+
+    print("Loading the complete Crimbo map...", "blue");
+
+    while (more)
+    {
+        string page = visit_url(
+            "crimbo26.php?action=updates&since=" + since,
+            false
+        );
+
+        // ----------------------------------------------
+        // Read SEQ
+        // ----------------------------------------------
+
+        matcher seqMatcher = create_matcher(
+            "\"seq\"\\s*:\\s*(\\d+)",
+            page
+        );
+
+        if (!seqMatcher.find())
+        {
+            print("No SEQ found. Aborting!", "red");
+            abort("Failed to retrieve the Crimbo map.");
+        }
+
+        int nextSeq = to_int(seqMatcher.group(1));
+
+        // ----------------------------------------------
+        // Read MORE
+        // ----------------------------------------------
+
+        matcher moreMatcher = create_matcher(
+            "\"more\"\\s*:\\s*(true|false)",
+            page
+        );
+
+        if (!moreMatcher.find())
+        {
+            print("No MORE field found. Aborting!", "red");
+            abort("Failed to retrieve the Crimbo map.");
+        }
+
+        more = (moreMatcher.group(1) == "true");
+
+        // ----------------------------------------------
+        // Check whether the sequence is advancing
+        // ----------------------------------------------
+
+        if (nextSeq <= since && more)
+        {
+            print("SEQ is not advancing. Aborting!", "red");
+            abort("Crimbo pagination failed.");
+        }
+
+        // ----------------------------------------------
+        // Read the rooms in this data packet
+        // ----------------------------------------------
+
+        matcher poiMatcher = create_matcher(
+            "\\[(\\d+),(\\d+),(\\d+),(\\d+),\"([^\"]*)\"",
+            page
+        );
+
+        int currentPageRooms = 0;
+
+        while (poiMatcher.find())
+        {
+            int roomID = to_int(poiMatcher.group(1));
+
+            poiID[poiCount] = roomID;
+            poiX[poiCount] = (roomID % 1333) - 666;
+            poiY[poiCount] = (roomID / 1333) - 666;
+
+            poiType[poiCount] = to_int(poiMatcher.group(4));
+            poiName[poiCount] = poiMatcher.group(5);
+
+            poiCount = poiCount + 1;
+            currentPageRooms = currentPageRooms + 1;
+        }
+
+        // ----------------------------------------------
+        // Read already-used rooms
+        // ----------------------------------------------
+
+        matcher spentMatcher = create_matcher(
+            "\"spent\":\\[([^\\]]*)\\]",
+            page
+        );
+
+        if (spentMatcher.find())
+        {
+            string spentText = spentMatcher.group(1);
+
+            matcher spentIDMatcher = create_matcher(
+                "(\\d+)",
+                spentText
+            );
+
+            while (spentIDMatcher.find())
+            {
+                int spentID = to_int(spentIDMatcher.group(1));
+
+                if (!spentMap[spentID])
+                {
+                    spentMap[spentID] = true;
+                    spentCount = spentCount + 1;
+                }
+            }
+        }
+
+        pageCount = pageCount + 1;
+
+        print(
+            "Data packet " + pageCount
+            + " | Rooms: " + currentPageRooms
+            + " | Total: " + poiCount
+            + " | SEQ: " + nextSeq
+            + " | MORE: " + more,
+            "blue"
+        );
+
+        // Prepare the next request.
+        since = nextSeq;
+    }
+
+    print("--------------------------------", "blue");
+    print("All data packets loaded!", "green");
+    print("Data packets: " + pageCount, "blue");
+    print("Rooms found: " + poiCount, "blue");
+    print("Already-used rooms: " + spentCount, "blue");
+
+    if (poiCount == 0)
+    {
+        print("No POIs found!", "red");
+        abort("Aborting.");
+    }
+
+    // ==================================================
+    // 2. MARK ALREADY-USED POIs
+    // ==================================================
+
+    foreach i, id in poiID
+    {
+        if (spentMap[poiID[i]])
+        {
+            poiTried[i] = true;
+        }
+    }
+
+    // ==================================================
+    // 3. COUNT GEM POIs
+    // ==================================================
+
+    int pileHot = 0;
+    int pileCold = 0;
+    int pileSleaze = 0;
+    int pileSpooky = 0;
+    int pileStench = 0;
+    int veinCount = 0;
+
+    foreach i, id in poiID
+    {
+        if (poiType[i] == 7)
+        {
+            if (poiName[i] == "A Pile of Hot gems")
+                pileHot = pileHot + 1;
+            else if (poiName[i] == "A Pile of Cold gems")
+                pileCold = pileCold + 1;
+            else if (poiName[i] == "A Pile of Sleaze gems")
+                pileSleaze = pileSleaze + 1;
+            else if (poiName[i] == "A Pile of Spooky gems")
+                pileSpooky = pileSpooky + 1;
+            else if (poiName[i] == "A Pile of Stench gems")
+                pileStench = pileStench + 1;
+        }
+
+        if (poiType[i] == 3 && poiName[i] == "A Gem Vein")
+            veinCount = veinCount + 1;
+    }
+
+    print("--------------------------------", "blue");
+    print("Elemental gem piles found:", "green");
+    print("Hot: " + pileHot, "blue");
+    print("Cold: " + pileCold, "blue");
+    print("Sleaze: " + pileSleaze, "blue");
+    print("Spooky: " + pileSpooky, "blue");
+    print("Stench: " + pileStench, "blue");
+    print("Normal Gem Veins: " + veinCount, "blue");
+    print("--------------------------------", "blue");
+
+    // ==================================================
+    // 4. READ GEM INVENTORY
+    // ==================================================
+
+    int diamondGems = item_amount($item[Hell diamond]);
+    int hotGems = item_amount($item[Hell ruby]);
+    int coldGems = item_amount($item[Hell sapphire]);
+    int sleazeGems = item_amount($item[Hell amethyst]);
+    int spookyGems = item_amount($item[Hell hematite]);
+    int stenchGems = item_amount($item[Hell emerald]);
+
+    print("Current gem inventory:", "blue");
+    print("Diamond: " + diamondGems, "blue");
+    print("Hot: " + hotGems + " | Cold: " + coldGems, "blue");
+    print("Sleaze: " + sleazeGems + " | Spooky: " + spookyGems, "blue");
+    print("Stench: " + stenchGems, "blue");
+
+    // ==================================================
+    // PHASE 1: ELEMENTAL GEM PILES
+    // ==================================================
+
+    print("--------------------------------", "blue");
+    print("PHASE 1: Inspect elemental gem piles.", "green");
+
+    boolean[int] gemUnavailable;
+
+    int processed = 0;
+    int pileHarvested = 0;
+
+    while (
+        !diamondOnlyMode
+        && my_adventures() > 0
+        && (adventureStart - my_adventures()) < adventureLimit
+    )
+    {
+        // ----------------------------------------------
+        // Determine the lowest inventory count among the remaining
+        // available gem types
+        // ----------------------------------------------
+
+        int lowestGems = 0;
+        int targetKind = selectedGemKind;
+
+        // Only select the gem type specified in the command.
+        if (targetKind == 1)
+            lowestGems = hotGems;
+        else if (targetKind == 2)
+            lowestGems = coldGems;
+        else if (targetKind == 3)
+            lowestGems = sleazeGems;
+        else if (targetKind == 4)
+            lowestGems = spookyGems;
+        else if (targetKind == 5)
+            lowestGems = stenchGems;
+
+        if (targetKind == 0 || gemUnavailable[targetKind])
+        {
+            print("No more " + selectedGemLabel + " Gem Piles available.", "green");
+            break;
+        }
+
+        // ----------------------------------------------
+        // Determine the target name
+        // ----------------------------------------------
+
+        string targetName = "";
+        string gemLabel = "";
+
+        if (targetKind == 1)
+        {
+            targetName = "A Pile of Hot gems";
+            gemLabel = "Hot";
+        }
+        else if (targetKind == 2)
+        {
+            targetName = "A Pile of Cold gems";
+            gemLabel = "Cold";
+        }
+        else if (targetKind == 3)
+        {
+            targetName = "A Pile of Sleaze gems";
+            gemLabel = "Sleaze";
+        }
+        else if (targetKind == 4)
+        {
+            targetName = "A Pile of Spooky gems";
+            gemLabel = "Spooky";
+        }
+        else if (targetKind == 5)
+        {
+            targetName = "A Pile of Stench gems";
+            gemLabel = "Stench";
+        }
+
+        print("--------------------------------", "blue");
+        print("Lowest inventory: " + gemLabel
+            + " (" + lowestGems + ")", "green");
+
+        // ----------------------------------------------
+        // Find a matching POI
+        // ----------------------------------------------
+
+        int chosenIndex = -1;
+
+        foreach i, id in poiID
+        {
+            if (!poiTried[i]
+                && poiType[i] == 7
+                && poiName[i] == targetName
+                && chosenIndex == -1)
+            {
+                chosenIndex = i;
+            }
+        }
+
+        // No more POIs of this type are available.
+        if (chosenIndex == -1)
+        {
+            print("No more " + gemLabel
+                + " gem piles available.", "blue");
+
+            gemUnavailable[targetKind] = true;
+            break;
+        }
+
+        // ----------------------------------------------
+        // Mark the POI as inspected
+        // ----------------------------------------------
+
+        poiTried[chosenIndex] = true;
+        processed = processed + 1;
+
+        print("Inspecting " + poiName[chosenIndex]
+            + " at " + poiX[chosenIndex] + ","
+            + poiY[chosenIndex], "blue");
+
+        string response = visit_url(
+            "crimbo26.php?action=poi&pos="
+            + poiX[chosenIndex] + ","
+            + poiY[chosenIndex] + "&page=1",
+            false
+        );
+
+        // ----------------------------------------------
+        // Check resistance requirements
+        // ----------------------------------------------
+
+        boolean canHarvest = true;
+
+        matcher m = create_matcher(
+            "requires\\s+([0-9]+)\\s+(cold|hot|sleaze|spooky|stench)\\s+resistance",
+            response
+        );
+
+        if (m.find())
+        {
+            int required = to_int(m.group(1));
+            string gemElement = m.group(2);
+            float current = 0.0;
+
+            if (gemElement == "cold")
+                current = numeric_modifier("Cold Resistance");
+            else if (gemElement == "hot")
+                current = numeric_modifier("Hot Resistance");
+            else if (gemElement == "sleaze")
+                current = numeric_modifier("Sleaze Resistance");
+            else if (gemElement == "spooky")
+                current = numeric_modifier("Spooky Resistance");
+            else if (gemElement == "stench")
+                current = numeric_modifier("Stench Resistance");
+
+            print("Required: " + required + " " + gemElement
+                + " | Available: " + current, "blue");
+
+            if (current < required)
+            {
+                print("Insufficient resistance. Skipping POI.", "red");
+                canHarvest = false;
+            }
+        }
+        else
+        {
+            print("No resistance requirement found.", "blue");
+        }
+
+        // ----------------------------------------------
+        // Save the inventory count before harvesting
+        // ----------------------------------------------
+
+        int beforeGems = 0;
+
+        if (targetKind == 1)
+            beforeGems = item_amount($item[Hell ruby]);
+        else if (targetKind == 2)
+            beforeGems = item_amount($item[Hell sapphire]);
+        else if (targetKind == 3)
+            beforeGems = item_amount($item[Hell amethyst]);
+        else if (targetKind == 4)
+            beforeGems = item_amount($item[Hell hematite]);
+        else if (targetKind == 5)
+            beforeGems = item_amount($item[Hell emerald]);
+
+        // ----------------------------------------------
+        // Harvest
+        // ----------------------------------------------
+
+        if (canHarvest)
+        {
+            boolean hasChoice = handling_choice();
+            int choiceID = last_choice();
+
+            print("Choice detected: " + hasChoice, "blue");
+            print("Choice ID: " + choiceID, "blue");
+
+            if (hasChoice && choiceID == 1652)
+            {
+                print("Collecting " + gemLabel + " gems...", "green");
+                run_choice(1);
+            }
+            else
+            {
+                print("No matching gem choice detected!", "red");
+                print("Response preview: "
+                    + substring(response, 0, 500), "red");
+            }
+        }
+
+        // ----------------------------------------------
+        // Verify the actual harvest
+        // ----------------------------------------------
+
+        int afterGems = 0;
+
+        if (targetKind == 1)
+            afterGems = item_amount($item[Hell ruby]);
+        else if (targetKind == 2)
+            afterGems = item_amount($item[Hell sapphire]);
+        else if (targetKind == 3)
+            afterGems = item_amount($item[Hell amethyst]);
+        else if (targetKind == 4)
+            afterGems = item_amount($item[Hell hematite]);
+        else if (targetKind == 5)
+            afterGems = item_amount($item[Hell emerald]);
+
+        if (afterGems > beforeGems)
+        {
+            pileHarvested = pileHarvested + 1;
+
+            spentMap[poiID[chosenIndex]] = true;
+
+            print("Received: " + (afterGems - beforeGems)
+                + " " + gemLabel + " gems!", "green");
+        }
+        else if (canHarvest)
+        {
+            print("No gems received!", "red");
+        }
+
+        // ----------------------------------------------
+        // Update all inventory counts
+        // ----------------------------------------------
+
+        diamondGems = item_amount($item[Hell diamond]);
+        hotGems = item_amount($item[Hell ruby]);
+        coldGems = item_amount($item[Hell sapphire]);
+        sleazeGems = item_amount($item[Hell amethyst]);
+        spookyGems = item_amount($item[Hell hematite]);
+        stenchGems = item_amount($item[Hell emerald]);
+
+        print("Updated inventory:", "blue");
+        print("Diamond: " + diamondGems, "blue");
+        print("Hot: " + hotGems + " | Cold: " + coldGems, "blue");
+        print("Sleaze: " + sleazeGems + " | Spooky: " + spookyGems, "blue");
+        print("Stench: " + stenchGems, "blue");
+
+        // ----------------------------------------------
+        // Check whether any more POIs of this type
+        // are available
+        // ----------------------------------------------
+
+        boolean anotherPOI = false;
+
+        foreach i, id in poiID
+        {
+            if (!poiTried[i]
+                && poiType[i] == 7
+                && poiName[i] == targetName)
+            {
+                anotherPOI = true;
+            }
+        }
+
+        if (!anotherPOI)
+        {
+            gemUnavailable[targetKind] = true;
+
+            print("All " + gemLabel
+                + " gem piles have been checked.", "blue");
+        }
+    }
+
+    // ==================================================
+    // PHASE 2: DIAMOND GEM VEINS (only in `none` mode)
+    // ==================================================
+
+    int veinsProcessed = 0;
+    int veinsHarvested = 0;
+
+    if (diamondOnlyMode)
+    {
+        print("PHASE 2: Farm normal Gem Veins only.", "green");
+
+        item previousWeapon = equipped_item($slot[weapon]);
+        item previousOffhand = equipped_item($slot[off-hand]);
+        item miningPickaxe = $item[none];
+        boolean pickaxeEquipped = false;
+
+        // to_item() tolerates spelling variations in the local item database.
+        item dwarvenMattock = to_item("7-Foot Dwarven mattock");
+        item merkinDigpick = to_item("Mer-kin digpick");
+        item warMattock = to_item("Dwarvish War Mattock");
+
+        if (dwarvenMattock != $item[none]
+            && (have_equipped(dwarvenMattock) || item_amount(dwarvenMattock) > 0))
+            miningPickaxe = dwarvenMattock;
+        else if (merkinDigpick != $item[none]
+            && (have_equipped(merkinDigpick) || item_amount(merkinDigpick) > 0))
+            miningPickaxe = merkinDigpick;
+        else if (warMattock != $item[none]
+            && (have_equipped(warMattock) || item_amount(warMattock) > 0))
+            miningPickaxe = warMattock;
+
+        if (miningPickaxe != $item[none])
+        {
+            if (have_equipped(miningPickaxe) || equip(miningPickaxe))
+                pickaxeEquipped = have_equipped(miningPickaxe);
+        }
+
+        if (pickaxeEquipped)
+        {
+            print("Equipped pickaxe: " + miningPickaxe, "green");
+
+            foreach i, id in poiID
+            {
+                if (
+                    my_adventures() <= 0
+                    || (adventureStart - my_adventures()) >= adventureLimit
+                )
+                {
+                    print("Adventure limit reached. Stopping diamond mining.", "red");
+                    break;
+                }
+
+                if (!poiTried[i]
+                    && poiType[i] == 3
+                    && poiName[i] == "A Gem Vein")
+                {
+                    poiTried[i] = true;
+                    veinsProcessed = veinsProcessed + 1;
+
+                    print("Processing Gem Vein at "
+                        + poiX[i] + "," + poiY[i], "blue");
+
+                    string response = visit_url(
+                        "crimbo26.php?action=poi&pos="
+                        + poiX[i] + ","
+                        + poiY[i] + "&page=1",
+                        false
+                    );
+
+                    boolean hasChoice = handling_choice();
+                    int choiceID = last_choice();
+
+                    print("Choice detected: " + hasChoice, "blue");
+                    print("Choice ID: " + choiceID, "blue");
+
+                    if (hasChoice && choiceID == 1647)
+                    {
+                        int beforeGems = item_amount($item[Hell diamond]);
+                        run_choice(1);
+                        int afterGems = item_amount($item[Hell diamond]);
+
+                        if (afterGems > beforeGems)
+                        {
+                            veinsHarvested = veinsHarvested + 1;
+                            spentMap[poiID[i]] = true;
+                            print("Gem Vein looted! Received: "
+                                + (afterGems - beforeGems)
+                                + " Hell diamonds.", "green");
+                        }
+                        else
+                        {
+                            print("Gem Vein processed, but no diamonds were received.", "red");
+                        }
+                    }
+                    else
+                    {
+                        print("No matching Gem Vein choice detected!", "red");
+                        print("Response preview: "
+                            + substring(response, 0, 500), "red");
+                    }
+
+                    diamondGems = item_amount($item[Hell diamond]);
+                }
+            }
+
+            equip($slot[weapon], previousWeapon);
+            if (previousOffhand != $item[none])
+                equip($slot[off-hand], previousOffhand);
+            print("Previous equipment restored.", "blue");
+        }
+        else
+        {
+            print("No suitable pickaxe in inventory. Aborting diamond farming.", "red");
+        }
+    }
+    else
+    {
+        print("Normal Gem Veins are skipped in this elemental gem mode.", "blue");
+    }
+
+    // ==================================================
+    // SUMMARY
+    // ==================================================
+
+    print("--------------------------------", "blue");
+    print("PHASE 2 completed.", "green");
+
+    print("Elemental piles inspected: " + processed, "blue");
+    print("Elemental piles successfully harvested: "
+        + pileHarvested, "green");
+
+    print("Normal Gem Veins inspected: "
+        + veinsProcessed, "blue");
+
+    print("Normal Gem Veins successfully looted: "
+        + veinsHarvested, "green");
+
+    print("--------------------------------", "blue");
+
+    diamondGems = item_amount($item[Hell diamond]);
+    hotGems = item_amount($item[Hell ruby]);
+    coldGems = item_amount($item[Hell sapphire]);
+    sleazeGems = item_amount($item[Hell amethyst]);
+    spookyGems = item_amount($item[Hell hematite]);
+    stenchGems = item_amount($item[Hell emerald]);
+
+    print("Final gem inventory:", "green");
+    print("Diamond: " + diamondGems, "blue");
+    print("Hot: " + hotGems + " | Cold: " + coldGems, "blue");
+    print("Sleaze: " + sleazeGems + " | Spooky: " + spookyGems, "blue");
+    print("Stench: " + stenchGems, "blue");
+	
+	int adventuresUsed = adventureStart - my_adventures();
+
+    print("--------------------------------", "blue");
+    print("Adventures used: " + adventuresUsed, "green");
+    print("Adventures remaining: " + my_adventures(), "blue");
+
+    if (my_adventures() <= 0)
+    {
+        print("No Adventures remaining. Automation stopped.", "red");
+    }
+    else if (adventuresUsed >= adventureLimit)
+    {
+        print("Adventure limit reached.", "green");
+    }
+
+    print("Single-gem automation completed.", "green");
 }
 	else if (contains_text(autumnaton, "go "))
 	{
@@ -1794,6 +2591,7 @@ else if (autumnaton == "crimbo" || contains_text(autumnaton, "crimbo "))
 		print ("'skeleton' adventures 25 times in the Skeleton Store");
 		print ("'shadow' adventures 25 times in the Shadow Rift");
 		print ("'crimbo' collects all gems from piles of elemental gems and gathers diamonds from gem veins. Prioritising what you have least of. Set the number of adventures (for example crimbo 2, crimbo 300, crimbo 10) otherwise all advs will be used.");
+		print ("'crimbogem' collects all gems according to your settings. Set the type of gem you want and the number of adventures (for example crimbogem hot 2, crimbogem cold 300, crimbogem sleaze 10, stench, spooky, none (none will aim for all kinds of gem veins)) otherwise all advs will be used.");
 		print ("'rufus' calls Rufus, adventures in the Shadow Rift, gets an artifact, and goes to the forest (shadow items)");
 		print ("'cyber' adventures in Cyberrealm until it is finished");
 		print ("'crypt' adventures in every corner of the Crypt until it is finished");
