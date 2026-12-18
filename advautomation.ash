@@ -601,15 +601,15 @@ else if (autumnaton == "crimbo" || contains_text(autumnaton, "crimbo "))
     {
         if (poiType[i] == 7)
         {
-            if (poiName[i] == "A Pile of Hot gems")
+            if (poiName[i] == "A Pile of Hot Gems")
                 pileHot = pileHot + 1;
-            else if (poiName[i] == "A Pile of Cold gems")
+            else if (poiName[i] == "A Pile of Cold Gems")
                 pileCold = pileCold + 1;
-            else if (poiName[i] == "A Pile of Sleaze gems")
+            else if (poiName[i] == "A Pile of Sleaze Gems")
                 pileSleaze = pileSleaze + 1;
-            else if (poiName[i] == "A Pile of Spooky gems")
+            else if (poiName[i] == "A Pile of Spooky Gems")
                 pileSpooky = pileSpooky + 1;
-            else if (poiName[i] == "A Pile of Stench gems")
+            else if (poiName[i] == "A Pile of Stench Gems")
                 pileStench = pileStench + 1;
         }
 
@@ -726,27 +726,27 @@ else if (autumnaton == "crimbo" || contains_text(autumnaton, "crimbo "))
 
         if (targetKind == 1)
         {
-            targetName = "A Pile of Hot gems";
+            targetName = "A Pile of Hot Gems";
             gemLabel = "Hot";
         }
         else if (targetKind == 2)
         {
-            targetName = "A Pile of Cold gems";
+            targetName = "A Pile of Cold Gems";
             gemLabel = "Cold";
         }
         else if (targetKind == 3)
         {
-            targetName = "A Pile of Sleaze gems";
+            targetName = "A Pile of Sleaze Gems";
             gemLabel = "Sleaze";
         }
         else if (targetKind == 4)
         {
-            targetName = "A Pile of Spooky gems";
+            targetName = "A Pile of Spooky Gems";
             gemLabel = "Spooky";
         }
         else if (targetKind == 5)
         {
-            targetName = "A Pile of Stench gems";
+            targetName = "A Pile of Stench Gems";
             gemLabel = "Stench";
         }
 
@@ -1387,15 +1387,15 @@ else if (autumnaton == "crimbogem" || contains_text(autumnaton, "crimbogem "))
     {
         if (poiType[i] == 7)
         {
-            if (poiName[i] == "A Pile of Hot gems")
+            if (poiName[i] == "A Pile of Hot Gems")
                 pileHot = pileHot + 1;
-            else if (poiName[i] == "A Pile of Cold gems")
+            else if (poiName[i] == "A Pile of Cold Gems")
                 pileCold = pileCold + 1;
-            else if (poiName[i] == "A Pile of Sleaze gems")
+            else if (poiName[i] == "A Pile of Sleaze Gems")
                 pileSleaze = pileSleaze + 1;
-            else if (poiName[i] == "A Pile of Spooky gems")
+            else if (poiName[i] == "A Pile of Spooky Gems")
                 pileSpooky = pileSpooky + 1;
-            else if (poiName[i] == "A Pile of Stench gems")
+            else if (poiName[i] == "A Pile of Stench Gems")
                 pileStench = pileStench + 1;
         }
 
@@ -1483,27 +1483,27 @@ else if (autumnaton == "crimbogem" || contains_text(autumnaton, "crimbogem "))
 
         if (targetKind == 1)
         {
-            targetName = "A Pile of Hot gems";
+            targetName = "A Pile of Hot Gems";
             gemLabel = "Hot";
         }
         else if (targetKind == 2)
         {
-            targetName = "A Pile of Cold gems";
+            targetName = "A Pile of Cold Gems";
             gemLabel = "Cold";
         }
         else if (targetKind == 3)
         {
-            targetName = "A Pile of Sleaze gems";
+            targetName = "A Pile of Sleaze Gems";
             gemLabel = "Sleaze";
         }
         else if (targetKind == 4)
         {
-            targetName = "A Pile of Spooky gems";
+            targetName = "A Pile of Spooky Gems";
             gemLabel = "Spooky";
         }
         else if (targetKind == 5)
         {
-            targetName = "A Pile of Stench gems";
+            targetName = "A Pile of Stench Gems";
             gemLabel = "Stench";
         }
 
