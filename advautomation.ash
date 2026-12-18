@@ -1,4 +1,4 @@
-print ("'help' vor hints or what you can do");
+print ("'help' for hints on what you can do");
 string loc = $location[Shadow Rift];
 //string loc = $location[Globe Theatre Backstage];//or whatever you want
 print("You have " + item_amount($item[autumn-aton]) + " Autumn-aton");
